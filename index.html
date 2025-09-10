@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shooti Social Booster & Monetizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff5e7d;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+            margin-right: 15px;
+            color: #FFD700;
+        }
+        
+        .logo-text {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .verified-badge {
+            background: var(--success);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .verified-badge i {
+            margin-right: 5px;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .license {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .social-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .social-option {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .social-option:hover {
+            transform: scale(1.05);
+        }
+        
+        .social-option.selected {
+            border-color: var(--primary);
+            background: rgba(106, 17, 203, 0.1);
+        }
+        
+        .social-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .fa-tiktok { color: #000000; }
+        .fa-instagram { color: #E1306C; }
+        .fa-facebook { color: #4267B2; }
+        .fa-youtube { color: #FF0000; }
+        .fa-twitter { color: #1DA1F2; }
+        
+        .back-button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .back-button i {
+            margin-right: 5px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary i {
+            margin-right: 10px;
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .payment-option {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(106, 17, 203, 0.1);
+        }
+        
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .contact-payment {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .telegram-link:hover {
+            background: #006da3;
+            transform: scale(1.05);
+        }
+        
+        .telegram-link i {
+            margin-right: 8px;
+        }
+        
+        .user-id {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 18px;
+            letter-spacing: 2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .social-options {
+                flex-direction: column;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+                <div class="logo-text">SHOOTI</div>
+            </div>
+            <div class="tagline">Social Booster & Monetizer</div>
+            <p>We help boost all small creators to reach maximum heights and monetize their accounts to make a living from it.</p>
+            <div class="license">
+                <span class="verified-badge"><i class="fas fa-check-circle"></i> Licensed & Verified by Meta</span>
+            </div>
+        </header>
+        
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-globe"></i> Your Country</h2>
+            <div class="form-group">
+                <label for="country">Enter Your Country</label>
+                <input type="text" id="country" placeholder="e.g., United States">
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-users"></i> Select Your Social Platforms</h2>
+            <div class="social-options">
+                <div class="social-option" onclick="toggleSocial(this, 'tiktok')">
+                    <div class="social-icon"><i class="fab fa-tiktok"></i></div>
+                    <div>TikTok</div>
+                </div>
+                <div class="social-option" onclick="toggleSocial(this, 'instagram')">
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                    <div>Instagram</div>
+                </div>
+                <div class="social-option" onclick="toggleSocial(this, 'facebook')">
+                    <div class="social-icon"><i class="fab fa-facebook"></i></div>
+                    <div>Facebook</div>
+                </div>
+                <div class="social-option" onclick="toggleSocial(this, 'youtube')">
+                    <div class="social-icon"><i class="fab fa-youtube"></i></div>
+                    <div>YouTube</div>
+                </div>
+                <div class="social-option" onclick="toggleSocial(this, 'twitter')">
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <div>Twitter</div>
+                </div>
+            </div>
+            
+            <div id="social-details" class="hidden">
+                <h2 class="card-title"><i class="fas fa-info-circle"></i> Account Details</h2>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Your social media username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="followers">Followers/Subscribers Count</label>
+                    <select id="followers">
+                        <option value="">Select range</option>
+                        <option value="1-1000">1 - 1,000</option>
+                        <option value="1000-10000">1,000 - 10,000</option>
+                        <option value="10000-50000">10,000 - 50,000</option>
+                        <option value="50000-100000">50,000 - 100,000</option>
+                        <option value="100000-500000">100,000 - 500,000</option>
+                        <option value="500000-1000000">500,000 - 1,000,000</option>
+                        <option value="1000000+">1,000,000+</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="screenshot">Upload Screenshot of Your Stats</label>
+                    <input type="file" id="screenshot">
+                </div>
+                
+                <button class="back-button" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Back to Social Selection
+                </button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-bolt"></i> Ready to Boost</h2>
+            <p>Click the button below to start the boosting process for your selected accounts.</p>
+            <button class="btn-primary" onclick="showPaymentOptions()">
+                <i class="fas fa-bolt"></i> Click Here to Boost
+            </button>
+        </div>
+        
+        <div id="payment-section" class="card hidden">
+            <h2 class="card-title"><i class="fas fa-credit-card"></i> Select Your Plan</h2>
+            <p>Choose the plan that matches your follower count:</p>
+            
+            <div class="payment-options">
+                <div class="payment-option" onclick="selectPlan(this, '4.99')">
+                    <h3>1 - 1,000</h3>
+                    <div class="price">$4.99</div>
+                    <p>Starter Plan</p>
+                </div>
+                <div class="payment-option" onclick="selectPlan(this, '9.99')">
+                    <h3>1K - 10K</h3>
+                    <div class="price">$9.99</div>
+                    <p>Growing Plan</p>
+                </div>
+                <div class="payment-option" onclick="selectPlan(this, '19.99')">
+                    <h3>10K - 50K</h3>
+                    <div class="price">$19.99</div>
+                    <p>Popular Plan</p>
+                </div>
+                <div class="payment-option" onclick="selectPlan(this, '39.99')">
+                    <h3>50K - 100K</h3>
+                    <div class="price">$39.99</div>
+                    <p>Influencer Plan</p>
+                </div>
+                <div class="payment-option" onclick="selectPlan(this, '79.99')">
+                    <h3>100K - 500K</h3>
+                    <div class="price">$79.99</div>
+                    <p>VIP Plan</p>
+                </div>
+                <div class="payment-option" onclick="selectPlan(this, '149.99')">
+                    <h3>500K - 1M</h3>
+                    <div class="price">$149.99</div>
+                    <p>Elite Plan</p>
+                </div>
+                <div class="payment-option" onclick="selectPlan(this, '299.99')">
+                    <h3>1M+</h3>
+                    <div class="price">$299.99</div>
+                    <p>Celebrity Plan</p>
+                </div>
+            </div>
+            
+            <div class="contact-payment">
+                <h3><i class="fas fa-info-circle"></i> Payment Instructions</h3>
+                <p>To complete your payment and start the boosting process, contact us on Telegram:</p>
+                <a href="https://t.me/smithjay23" class="telegram-link">
+                    <i class="fab fa-telegram"></i> @smithjay23
+                </a>
+            </div>
+        </div>
+        
+        <div class="user-id">
+            <div>Your Boost ID: <strong>6D43FC7</strong></div>
+            <button class="copy-btn" onclick="copyId()">Copy ID</button>
+        </div>
+        
+        <footer>
+            <p>Shooti Social Booster & Monetizer &copy; 2023. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate a random user ID
+        const userId = Math.random().toString(16).substr(2, 6).toUpperCase();
+        document.querySelector('.user-id strong').textContent = userId;
+        
+        function toggleSocial(element, platform) {
+            element.classList.toggle('selected');
+            document.getElementById('social-details').classList.remove('hidden');
+        }
+        
+        function goBack() {
+            document.querySelectorAll('.social-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.getElementById('social-details').classList.add('hidden');
+        }
+        
+        function showPaymentOptions() {
+            document.getElementById('payment-section').classList.remove('hidden');
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+        
+        function selectPlan(element, price) {
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+        
+        function copyId() {
+            const id = document.querySelector('.user-id strong').textContent;
+            navigator.clipboard.writeText(id).then(() => {
+                alert('Boost ID copied to clipboard: ' + id);
+            });
+        }
+    </script>
+</body>
+</html>
